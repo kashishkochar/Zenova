@@ -1,0 +1,14 @@
+{
+  "name": "zenova",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["frontend", "bff"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=frontend\" \"npm run dev --workspace=bff\"",
+    "build": "npm run build --workspace=frontend",
+    "start": "concurrently \"npm run start --workspace=frontend\" \"npm run start --workspace=bff\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

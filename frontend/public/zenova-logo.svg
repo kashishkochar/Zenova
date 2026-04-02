@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Orbital ring 1: horizontal ellipse -->
+  <ellipse cx="60" cy="60" rx="54" ry="22" stroke="#C9A45A" stroke-width="3.2" fill="none"/>
+  <!-- Orbital ring 2: rotated 60deg -->
+  <ellipse cx="60" cy="60" rx="54" ry="22" stroke="#C9A45A" stroke-width="3.2" fill="none" transform="rotate(60 60 60)"/>
+  <!-- Orbital ring 3: rotated -60deg -->
+  <ellipse cx="60" cy="60" rx="54" ry="22" stroke="#C9A45A" stroke-width="3.2" fill="none" transform="rotate(-60 60 60)"/>
+  <!-- Center nucleus dot -->
+  <circle cx="60" cy="60" r="4.5" fill="#C9A45A"/>
+  <!-- Pi symbol -->
+  <text
+    x="60"
+    y="72"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="44"
+    font-weight="900"
+    fill="#C9A45A"
+    letter-spacing="-1"
+    paint-order="stroke"
+    stroke="#C9A45A"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  >π</text>
+</svg>

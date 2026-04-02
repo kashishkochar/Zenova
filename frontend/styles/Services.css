@@ -1,0 +1,198 @@
+/* ===== SERVICES GRID ===== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  position: relative;
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  border: 1px solid var(--border);
+  transition: all 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--ink-ghost);
+}
+
+.service-card--blue:hover, .service-card--green:hover,
+.service-card--accent:hover, .service-card--purple:hover,
+.service-card--teal:hover, .service-card--rose:hover {
+  border-color: var(--ink-ghost);
+}
+
+.service-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-family: var(--font-sans);
+}
+
+.service-card--accent .service-badge,
+.service-card--green .service-badge,
+.service-card--purple .service-badge,
+.service-card--teal .service-badge,
+.service-card--rose .service-badge {
+  background: var(--ink);
+}
+
+.service-card__icon { font-size: 2rem; display: block; }
+.service-card h3    { font-size: 1.08rem; }
+.service-card > p   { font-size: 0.86rem; color: var(--text-muted); }
+
+.service-features {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.service-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-body);
+}
+
+.service-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper-cool);
+  color: var(--ink);
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.service-card--green .service-check,
+.service-card--accent .service-check,
+.service-card--purple .service-check {
+  background: var(--paper-cool);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.service-card__btn { margin-top: 8px; justify-content: center; }
+
+/* ===== SUBJECTS DETAIL ===== */
+.subjects-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.subject-detail-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.subject-detail-icon { font-size: 1.6rem; }
+.subject-detail-card h3 { font-size: 1.02rem; }
+
+.subject-topics {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subject-topics li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--text-body);
+}
+
+.topic-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink-ghost);
+  flex-shrink: 0;
+}
+
+/* ===== GRADE CARDS ===== */
+.grade-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.grade-card__range {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.grade-card strong {
+  font-size: 0.92rem;
+  color: var(--text-dark);
+}
+
+.grade-card p { font-size: 0.82rem; color: var(--text-muted); }
+
+/* ===== FAQ ===== */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.faq-card h4 {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.faq-card p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .subjects-detail-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .subjects-detail-grid { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+}

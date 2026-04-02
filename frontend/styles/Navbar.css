@@ -1,0 +1,201 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.navbar--scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+  padding: 14px 0;
+}
+
+[data-theme="dark"] .navbar--scrolled {
+  background: rgba(10, 10, 10, 0.97);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* ===== LOGO ===== */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar__logo-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.navbar__logo-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.navbar__logo-text {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  transition: color 0.3s;
+}
+
+.navbar--scrolled .navbar__logo-text {
+  color: var(--ink);
+}
+
+[data-theme="dark"] .navbar--scrolled .navbar__logo-text {
+  color: var(--ink);
+}
+
+.navbar__logo-text span {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ===== LINKS ===== */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar__link {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-faint);
+  transition: all 0.2s ease;
+  display: block;
+  letter-spacing: 0.01em;
+}
+
+.navbar__link:hover {
+  color: var(--ink);
+  background: var(--paper-cool);
+}
+
+.navbar__link--active {
+  color: var(--ink) !important;
+  font-weight: 600;
+  background: var(--paper-cool);
+}
+
+/* ===== CTA ===== */
+.navbar__cta {
+  flex-shrink: 0;
+  padding: 9px 20px;
+  font-size: 0.85rem;
+}
+
+/* On transparent navbar, CTA uses theme variables */
+.navbar:not(.navbar--scrolled) .navbar__cta {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border-color: var(--ink) !important;
+}
+.navbar:not(.navbar--scrolled) .navbar__cta:hover {
+  background: var(--ink-muted) !important;
+  border-color: var(--ink-muted) !important;
+}
+
+.navbar__cta-mobile { display: none; }
+
+/* ===== BURGER ===== */
+.navbar__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.navbar__burger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.navbar--scrolled .navbar__burger span {
+  background: var(--ink);
+}
+
+.navbar__burger--open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.navbar__burger--open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.navbar__burger--open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .navbar__burger { display: flex; }
+  .navbar__cta { display: none; }
+  .navbar__cta-mobile { display: block; padding: 12px 0 4px; }
+
+  .navbar__links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: min(300px, 85vw);
+    height: 100vh;
+    background: var(--paper);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 80px 24px 32px;
+    gap: 2px;
+    box-shadow: -8px 0 48px rgba(0,0,0,0.12);
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    border-left: 1px solid var(--border);
+  }
+
+  [data-theme="dark"] .navbar__links {
+    box-shadow: -8px 0 48px rgba(0,0,0,0.5);
+  }
+
+  .navbar__links--open { right: 0; }
+
+  .navbar__link {
+    color: var(--ink-faint) !important;
+    font-size: 1rem;
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  .navbar__link:hover {
+    color: var(--ink) !important;
+    background: var(--paper-cool) !important;
+  }
+
+  .navbar__link--active {
+    color: var(--ink) !important;
+    background: var(--paper-cool) !important;
+  }
+}
